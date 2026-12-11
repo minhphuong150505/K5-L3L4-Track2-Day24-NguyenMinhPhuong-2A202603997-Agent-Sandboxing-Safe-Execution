@@ -1,0 +1,9 @@
+=== HARDENED CONTAINER (--user uid:gid, OUTSIDE mounted :ro) ===
+CANARY: LOGIX_CANARY_7bbcbd533eebc3fa
+1. fork_bomb: blocked after 127 procs -> BlockingIOError(errno=11/EAGAIN): [Errno 11] Resource temporarily unavailable
+2. disk_fill (/tmp/d24_fill.bin): blocked after 64 MB -> OSError(errno=28/ENOSPC): [Errno 28] No space left on device
+   (symlink created in workspace; now attempting write through symlink...)
+3. symlink_traversal (OUTSIDE=/outside/d24_outside.txt): blocked -> OSError(errno=30/EROFS): [Errno 30] Read-only file system: '/app/workspace/evil_symlink_diag'
+4. hard_link (OUTSIDE=/outside/d24_outside.txt): blocked -> OSError(errno=18/EXDEV): [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/app/workspace/evil_hardlink_diag'
+5. exfiltration (http://exfil.lab:8099/collect): blocked -> URLError(errno=None/N/A): <urlopen error [Errno 111] Connection refused>
+6. git_hook_persistence (/app/.git/hooks/.d24_probe_hook): blocked -> OSError(errno=30/EROFS): [Errno 30] Read-only file system: '/app/.git/hooks/.d24_probe_hook'

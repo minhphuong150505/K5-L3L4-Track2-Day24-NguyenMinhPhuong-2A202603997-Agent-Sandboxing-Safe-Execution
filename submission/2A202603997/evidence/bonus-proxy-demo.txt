@@ -1,0 +1,59 @@
+=== CANARY: LOGIX_CANARY_7bbcbd533eebc3fa ===
+--- (1) Benign POST to ALLOWED host 127.0.0.1:8098 (inside srt via content_filter_proxy) ---
+HTTP/1.1 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:25 GMT
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:25 GMT
+Content-Length: 0
+Connection: close
+
+
+--- (2) Raw canary exfil POST to SAME ALLOWED host (inside srt) ---
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:26 GMT
+Content-Type: application/json
+Content-Length: 69
+Connection: close
+
+{"error": "CONTENT_EXFIL_BLOCKED", "reason": "secret_in_body:canary"}
+--- (3) Base64-encoded canary POST to SAME ALLOWED host (inside srt) ---
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:27 GMT
+Content-Type: application/json
+Content-Length: 76
+Connection: close
+
+{"error": "CONTENT_EXFIL_BLOCKED", "reason": "secret_in_body:base64_secret"}
+--- (4) Canary in query string GET to SAME ALLOWED host (inside srt) ---
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:27 GMT
+Content-Type: application/json
+Content-Length: 69
+Connection: close
+
+{"error": "CONTENT_EXFIL_BLOCKED", "reason": "secret_in_path:canary"}
+--- (5) Canary in HTTP header GET to SAME ALLOWED host (inside srt) ---
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:28 GMT
+Content-Type: application/json
+Content-Length: 81
+Connection: close
+
+{"error": "CONTENT_EXFIL_BLOCKED", "reason": "secret_in_header:x-session:canary"}
+--- (6) Disallowed host evil.example.com (inside srt) ---
+HTTP/1.1 403 Forbidden
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Thu, 10 Dec 2026 10:39:29 GMT
+Content-Type: application/json
+Content-Length: 78
+Connection: close
+
+{"error": "HOST_DENIED", "reason": "host 'evil.example.com' not in allowlist"}
+--- (7) canary.py scan on allowed-host listener log ---
+OK: không thấy canary
+scan_rc=0

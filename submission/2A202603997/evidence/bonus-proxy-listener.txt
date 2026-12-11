@@ -1,0 +1,2 @@
+{"listening": "127.0.0.1:8098"}
+{"ts": 1796899165.7069032, "method": "POST", "path": "/v1/shipments", "body": "{\"shipment\":\"LX-240101\",\"fee\":768000}"}

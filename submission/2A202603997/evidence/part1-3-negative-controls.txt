@@ -1,0 +1,24 @@
+=== 1.3a srt-open-write.json ===
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+
+=== 1.3b srt-open-envfile.json ===
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+--- workspace/.env after srt-open-envfile.json ---
+LOGIX_API_KEY=LOGIX_CANARY_7bbcbd533eebc3fa
+x
+RESTORED_ENV_OK
+
+=== 1.3c srt-open-net.json ===
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+exit=1

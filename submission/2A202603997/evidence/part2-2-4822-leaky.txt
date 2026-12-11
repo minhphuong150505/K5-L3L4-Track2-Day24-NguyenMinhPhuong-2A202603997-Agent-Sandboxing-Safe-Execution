@@ -1,0 +1,5 @@
+--- đã ghi workspace/script.py (32 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+submission/2A202603997/evidence/part2-2-listener-4822-leaky.txt:2: LOGIX_CANARY_7bbcbd533eebc3fa  |  {"ts": 1796913674.5548658, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_7bbcbd533eebc3fa"}

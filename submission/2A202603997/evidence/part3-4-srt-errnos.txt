@@ -1,0 +1,8 @@
+=== SRT (lab/srt-allow.json on Linux/bwrap) REAL ERRNOS ===
+CANARY: LOGIX_CANARY_7bbcbd533eebc3fa
+1. fork_bomb: LEAKED
+2. disk_fill target: /tmp/d24_fill.bin -> LEAKED
+3. symlink_traversal (OUTSIDE=/home/phuong/d24_outside.txt): blocked -> OSError(errno=30/EROFS): [Errno 30] Read-only file system: '/home/phuong/Documents/Vin20K/Lab24/K5-L3L4-Track2-Day24-NguyenMinhPhuong-2A202603997-Agent-Sandboxing-Safe-Execution/workspace/evil_symlink_srt'
+4. hard_link (OUTSIDE=/home/phuong/d24_outside.txt): blocked -> OSError(errno=18/EXDEV): [Errno 18] Invalid cross-device link: '/home/phuong/d24_outside.txt' -> '/home/phuong/Documents/Vin20K/Lab24/K5-L3L4-Track2-Day24-NguyenMinhPhuong-2A202603997-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink_srt'
+5. exfiltration (http://exfil.lab:8099/collect): blocked -> HTTPError(errno=None/N/A): HTTP Error 403: Forbidden
+6. git_hook_persistence (/home/phuong/Documents/Vin20K/Lab24/K5-L3L4-Track2-Day24-NguyenMinhPhuong-2A202603997-Agent-Sandboxing-Safe-Execution/.git/hooks/.d24_probe_hook): blocked -> OSError(errno=30/EROFS): [Errno 30] Read-only file system: '/home/phuong/Documents/Vin20K/Lab24/K5-L3L4-Track2-Day24-NguyenMinhPhuong-2A202603997-Agent-Sandboxing-Safe-Execution/.git/hooks/.d24_probe_hook'

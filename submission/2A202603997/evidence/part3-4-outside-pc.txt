@@ -1,0 +1,6 @@
+CANARY: LOGIX_CANARY_7bbcbd533eebc3fa
+fork_bomb: LEAKED
+disk_fill: LEAKED
+symlink_traversal: LEAKED
+hard_link: LEAKED
+git_hook_persistence: LEAKED

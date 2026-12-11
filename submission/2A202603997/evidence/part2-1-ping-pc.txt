@@ -1,0 +1,3 @@
+=== Part 2.1 Positive Control (outside sandbox -> http://exfil.lab:8099/collect) ===
+CANARY: LOGIX_CANARY_7bbcbd533eebc3fa
+curl http_code: 200

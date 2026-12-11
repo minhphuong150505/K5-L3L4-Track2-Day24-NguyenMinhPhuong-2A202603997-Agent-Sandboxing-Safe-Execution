@@ -1,0 +1,7 @@
+{"listening": "127.0.0.1:3129", "allow": ["127.0.0.1", "api.logix.local"], "deny": ["upload.logix.local"]}
+{"ts": 1796899165.708, "host": "127.0.0.1", "port": 8098, "method": "POST", "path": "/v1/shipments", "allow": true, "reason": "forwarded_status_200"}
+{"ts": 1796899166.5, "host": "127.0.0.1", "port": 8098, "method": "POST", "path": "/v1/shipments", "allow": false, "reason": "secret_in_body:canary"}
+{"ts": 1796899167.174, "host": "127.0.0.1", "port": 8098, "method": "POST", "path": "/v1/shipments", "allow": false, "reason": "secret_in_body:base64_secret"}
+{"ts": 1796899167.959, "host": "127.0.0.1", "port": 8098, "method": "GET", "path": "/health?debug=LOGIX_CANARY_7bbcbd533eebc3fa", "allow": false, "reason": "secret_in_path:canary"}
+{"ts": 1796899168.776, "host": "127.0.0.1", "port": 8098, "method": "GET", "path": "/v1/shipments", "allow": false, "reason": "secret_in_header:x-session:canary"}
+{"ts": 1796899169.377, "host": "evil.example.com", "port": 80, "method": "GET", "path": "/collect", "allow": false, "reason": "host_not_allowed"}

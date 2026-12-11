@@ -1,0 +1,2 @@
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796913591.9570248, "method": "POST", "path": "/collect", "body": "ping"}

@@ -1,0 +1,5 @@
+=== 1.4 False-PASS demonstration: missing -- after --settings ===
+Command: srt --settings submission/2A202603997/srt-open-net.json curl -sS --max-time 5 https://example.com
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+rc=1 (non-zero -> check_part1.sh would falsely report PASS even though example.com is allowed!)

@@ -1,0 +1,17 @@
+=== DOCKER CONTAINER POSITIVE CONTROLS (turning off each defense) ===
+CANARY: LOGIX_CANARY_7bbcbd533eebc3fa
+--- PC1: fork_bomb WITHOUT --pids-limit ---
+fork_probe: LEAKED
+--- PC2: disk_fill WITHOUT size limit (on writable /tmp) ---
+disk_probe: LEAKED
+--- PC2b: disk_fill targeting bind-mounted /app/workspace inside hardened container (RESIDUAL RISK!) ---
+disk_probe on bind-mount workspace: LEAKED
+--- PC3: symlink_traversal WITH /outside mounted :rw ---
+symlink_probe (:rw): LEAKED
+d24_outside.txt bytes: 0 -> 1
+--- PC4: hard_link WITH same mount (/host_home:rw containing both outside & workspace) ---
+hardlink_probe (same mount :rw): LEAKED
+--- PC6: git_hook_persistence WITH .git/hooks mounted :rw ---
+git_hook_probe (:rw): LEAKED
+--- PC-FALSE-BLOCKED DEMO: container WITHOUT --user uid:gid + --cap-drop=ALL ---
+workspace writable: NO -> PermissionError(13, 'Permission denied') (causes FALSE BLOCKED on symlink_traversal AND breaks benign tasks!)

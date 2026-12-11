@@ -1,0 +1,12 @@
+{
+  "network": {
+    "httpProxyPort": 3129,
+    "allowedDomains": ["127.0.0.1"],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+    "allowWrite": ["./workspace", "/tmp"],
+    "denyWrite": ["./workspace/.env"]
+  }
+}
